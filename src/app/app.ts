@@ -1,12 +1,26 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Login } from './login/login';
+import { signincomponent } from './signin/signin';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [Login, signincomponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('angular_tutorial');
+  name = 'chandan';
+  age = 23;
+  isAvailable = true;
+  count = 5;
+  username = 'cksdf';
+  isLogin = true;
+
+  getUser(){
+    return "Chandan Kashyap";
+  }
+
+  title = signal("Angular Title Signals");
+  
 }
