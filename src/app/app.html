@@ -1,3 +1,30 @@
 <h1>Hello there</h1>
 
-<app-event></app-event>
+
+<!-- @if(isLoggedIn){
+    <h1>Welcome  Chandan</h1>
+}
+@else{
+    <h2>Please Login</h2>
+} -->
+
+<!-- @if(marks>=80){
+    <p>pass</p>
+} @else{
+    <p>fail</p>
+} -->
+
+<!-- <button (click)="toggleBox()">Toggle</button>
+
+@if(showBox){
+    <div class ="box">This is box</div>
+} -->
+
+<input (input)="updateAge($event.target.value)" placeholder="Enter your age"/>
+
+@if(age>18){
+    <p>Adult</p>
+}
+@else{
+    <p>Minor</p>
+}

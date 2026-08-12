@@ -1,14 +1,26 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Event } from './event/event';
+
 
 @Component({
   selector: 'app-root',
-  imports: [Event],
+  imports: [],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  
-  
+  isLoggedIn = false;
+
+  marks = 65;
+
+  showBox = true;
+
+  toggleBox(){
+    this.showBox = !this.showBox;
+  }
+
+  age = 0;
+  updateAge(val:string){
+    this.age = Number(val);
+  }
 }
