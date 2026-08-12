@@ -1,30 +1,65 @@
 <h1>Hello there</h1>
 
 
-<!-- @if(isLoggedIn){
-    <h1>Welcome  Chandan</h1>
+@if(status === "pending"){
+    <h3>Order pending</h3>
+}
+@else if(status === "processing"){
+    <h3>Order processing</h3>
+}
+@else if(status ==="shipped"){
+    <h3>Oder shipped</h3>
 }
 @else{
-    <h2>Please Login</h2>
-} -->
+    <h3>Unknown</h3>
+}
 
-<!-- @if(marks>=80){
-    <p>pass</p>
-} @else{
+
+@if(marks >=92){
+    <p>Grade : A+</p>
+}
+@else if(marks >=75){
+    <p>Grade : A</p>
+}
+@else if(marks >=50){
+    <p>Grade : B</p>
+}
+@else{
     <p>fail</p>
-} -->
+}
 
-<!-- <button (click)="toggleBox()">Toggle</button>
+<input (input)="updateAge($event.target.value)" placeholder="Enter Your age"/>
 
-@if(showBox){
-    <div class ="box">This is box</div>
-} -->
-
-<input (input)="updateAge($event.target.value)" placeholder="Enter your age"/>
-
-@if(age>18){
+@if(age>=60){
+    <p>Old</p>
+}
+@else if(age>=18){
     <p>Adult</p>
 }
+@else if(age>=13){
+    <p>Teenage</p>
+}
+@else if(age>=0){
+    <p>child</p>
+}
 @else{
-    <p>Minor</p>
+    <p>Invalid age</p>
+}
+
+
+<button (click)="section='home'">Home</button>
+<button (click)="section='profile'">Profile</button>
+<button (click)="section='About'">About</button>
+
+@if(section === 'home'){
+    <h3>Home Section</h3>
+}
+@else if(section === 'profile'){
+    <h3>Profile Section</h3>
+}
+@else if(section === 'About'){
+    <h3>About Section</h3>
+}
+@else{
+    <h3>Unknown Section</h3>
 }

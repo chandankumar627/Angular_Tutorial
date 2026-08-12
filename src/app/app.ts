@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, numberAttribute, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 
@@ -9,18 +9,15 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  isLoggedIn = false;
+  status: string = "processing";
 
-  marks = 65;
+  marks: number = 72;
 
-  showBox = true;
+  age: number = 0;
 
-  toggleBox(){
-    this.showBox = !this.showBox;
-  }
-
-  age = 0;
   updateAge(val:string){
     this.age = Number(val);
   }
+
+  section = "home";
 }
