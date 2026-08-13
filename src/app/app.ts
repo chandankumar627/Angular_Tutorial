@@ -9,15 +9,38 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  status: string = "processing";
 
-  marks: number = 72;
+  count : number = 0;
 
-  age: number = 0;
+//  incrementCount(){
+//     this.count++;
+//  }
 
-  updateAge(val:string){
-    this.age = Number(val);
+//  decementCount(){
+//   if(this.count>0){
+//   this.count--;
+//  }
+//  }
+
+//  resetCount(){
+//   this.count = 0;
+//  }
+
+
+handle(value:string){
+  if(value === 'plus'){
+    this.count++;
+  }
+  else if(value === 'minus'){
+    if(this.count > 0){
+    this.count--;
+    }
+  }
+  else{
+    this.count=0;
   }
 
-  section = "home";
 }
+
+}
+

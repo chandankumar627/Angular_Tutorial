@@ -1,76 +1,16 @@
-<h1>Hello there</h1>
+<h1>Simple Counter App</h1>
 
+ <p class="count">{{count}}</p>
 
-@switch (status) {
-    @case ('success') {
-        <p>Success</p>
-    }
-    @case ('failure') {
-        <p>Failure</p>
-    }
-    @case ('pending') {
-        <p>Pending</p>
-    }
-    @case ('processing') {
-        <p>Processing</p>
-    }
-    @default {
-        <p>Unknown</p>
-    }
-}
+<!-- <div class="btns">
+    <button (click)="incrementCount()">+</button>
+    <button (click)="decementCount()">-</button>
+    <button (click)="resetCount()">reset</button>
+</div>  -->
 
+<div class="btns">
+    <button (click)="handle('plus')">+</button>
+    <button (click)="handle('minus')">-</button>
+    <button (click)="handle('reset')">reset</button>
 
-
-
-@switch(true){
-    @case (marks>=90){
-        <p>Grade A</p>
-    }
-    @case (marks>=80){
-        <p>Grade B</p>
-    }
-    @case (marks>=70){
-        <p>Grade C</p>
-    }
-    @case (marks>=60){
-        <p>Grade D</p>
-    }   
-    @default{
-        <p>Fail</p>
-    }
-}
-
-
-
-<input (input)="updateAge($event.target.value)" placeholder="enter your age"/>
- 
-@switch(true){
-    @case (age>=18){
-        <p>You are eligible to vote</p>
-    }
-    @default{
-        <p>You are not eligible to vote</p>
-    }
-}
-
-
-
-<button (click)="section='home'">Home</button>
-<button (click)="section='profile'">Profile</button>
-<button (click)="section='About'">About</button>
-
-@switch(section){
-    @case ('home'){
-        <h3>Home Section</h3>
-    }
-    @case ('profile'){
-        <h3>Profile Section</h3>
-    }
-    @case ('About'){
-        <h3>About Section</h3>
-    }
-    @default{
-        <h3>Unknown Section</h3>
-    }
-}
-
+</div>
