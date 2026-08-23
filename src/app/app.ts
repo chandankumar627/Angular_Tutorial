@@ -1,6 +1,5 @@
-import { Component, numberAttribute, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
 
 @Component({
   selector: 'app-root',
@@ -9,38 +8,25 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
+  newTodo = signal('');
 
-  count : number = 0;
+  todos = signal<{text: string; done: boolean}[]>([]);
 
-//  incrementCount(){
-//     this.count++;
-//  }
+  addTodo(){
+    const text = this.newTodo().trim();
 
-//  decementCount(){
-//   if(this.count>0){
-//   this.count--;
-//  }
-//  }
-
-//  resetCount(){
-//   this.count = 0;
-//  }
-
-
-handle(value:string){
-  if(value === 'plus'){
-    this.count++;
-  }
-  else if(value === 'minus'){
-    if(this.count > 0){
-    this.count--;
+    if(text === ''){
+      return;
     }
-  }
-  else{
-    this.count=0;
+
+    this.todos.update( list => [...list, {text, done: false}]);
+
+    this.newTodo.set('');
   }
 
-}
+  toggleTodo(){
+    
+  }
 
 }
 
